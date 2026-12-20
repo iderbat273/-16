@@ -33,7 +33,7 @@ public final class TicketPricing {
         if (age < 0 || age > 120) {
             throw new IllegalArgumentException("нас 0-120 хооронд байх ёстой");
         }
-        if (age <= 6) {
+        if (age <= 5) {
             return 0;
         }
         if (age <= 17) {
