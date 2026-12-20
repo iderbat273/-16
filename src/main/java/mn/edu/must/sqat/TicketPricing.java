@@ -39,7 +39,7 @@ public final class TicketPricing {
         if (age <= 17) {
             return 5000;
         }
-        if (age > 65) {
+        if (age >= 65) {
             return 4000;
         }
         return 10000;
