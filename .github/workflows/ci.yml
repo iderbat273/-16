@@ -1,0 +1,28 @@
+name: ci
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # Нэг команд = гурван хаалга:
+      # validate  -> Checkstyle (кодын хэв маяг)
+      # test      -> Surefire   (нэгжийн тестүүд)
+      # verify    -> JaCoCo     (шугамын хамралт >= 80%)
+      - name: Build, style check, test, coverage
+        run: mvn -B verify

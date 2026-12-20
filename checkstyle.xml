@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!-- F.CSA313 Лаб 15: Google Java Style-ийн хялбаршуулсан дэд олонлог -->
+<module name="Checker">
+  <property name="charset" value="UTF-8"/>
+  <property name="severity" value="error"/>
+
+  <!-- Tab тэмдэгт хориотой (зөвхөн зай ашиглана) -->
+  <module name="FileTabCharacter">
+    <property name="eachLine" value="true"/>
+  </module>
+
+  <!-- Мөрийн урт 120-оос хэтрэхгүй -->
+  <module name="LineLength">
+    <property name="max" value="120"/>
+  </module>
+
+  <module name="TreeWalker">
+    <!-- Нэршлийн дүрэм -->
+    <module name="TypeName"/>
+    <module name="MethodName"/>
+    <module name="LocalVariableName"/>
+    <module name="MemberName"/>
+    <module name="ConstantName"/>
+
+    <!-- if/else/for/while заавал {} хаалттай -->
+    <module name="NeedBraces"/>
+
+    <!-- Хоосон блок хориотой -->
+    <module name="EmptyBlock"/>
+
+    <!-- Ашиглаагүй import хориотой -->
+    <module name="UnusedImports"/>
+
+    <!-- Оператор орчмын зай: a+b биш a + b -->
+    <module name="WhitespaceAround">
+      <property name="allowEmptyConstructors" value="true"/>
+      <property name="allowEmptyMethods" value="true"/>
+      <property name="allowEmptyTypes" value="true"/>
+      <property name="allowEmptyLambdas" value="true"/>
+    </module>
+
+    <!-- { хаалт өмнөх мөрийн төгсгөлд байрлана (K&R style) -->
+    <module name="LeftCurly"/>
+  </module>
+</module>
